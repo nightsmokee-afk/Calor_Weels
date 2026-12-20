@@ -86,24 +86,25 @@ thead th {
 dialog#viewer { border:0; padding:0; background:transparent; max-width:none; max-height:none; color:var(--ink); }
 dialog#viewer::backdrop { background:rgba(18,24,28,.82); }
 .v-box {
-  position:relative; width:min(920px,94vw); background:var(--card); border-radius:14px; overflow:hidden;
+  position:relative; width:min(1400px,97vw); height:min(94vh,980px); display:flex; flex-direction:column;
+  background:var(--card); border-radius:14px; overflow:hidden;
 }
 .v-stage {
-  background:var(--slot); height:min(64vh,580px); display:flex; align-items:center; justify-content:center;
+  background:var(--slot); flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center;
 }
 .v-stage img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
 .v-none {
   border:1.5px dashed var(--slot-line); border-radius:10px; padding:28px 36px; color:var(--steel);
   font-weight:600; text-align:center;
 }
-.v-info { padding:20px 24px 8px; }
+.v-info { padding:20px 24px 8px; flex:none; }
 .v-info h2 {
   margin:0 0 6px; font-family:"Unbounded","Manrope",Arial,sans-serif; font-weight:500;
   font-size:clamp(20px,3.4vw,28px); line-height:1.2; letter-spacing:-0.01em;
 }
 .v-meta { margin:0; color:var(--steel); }
 .v-meta b { color:var(--accent); font-weight:700; }
-.v-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px 22px; }
+.v-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px 22px; flex:none; }
 .v-btn {
   font:600 14px/1 "Manrope",Arial,sans-serif; padding:11px 16px; border-radius:10px;
   border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
@@ -126,7 +127,6 @@ dialog#viewer::backdrop { background:rgba(18,24,28,.82); }
   .cd, .fn { align-self:start; font-size:14px; }
   .cd:empty, .fn:empty { display:none; }
   .grp th { display:block; padding:24px 14px 10px; }
-  .v-stage { height:52vh; }
   .v-info { padding:16px 18px 6px; }
   .v-nav { padding:14px 18px 18px; }
 }
@@ -167,8 +167,6 @@ dialog#viewer::backdrop { background:rgba(18,24,28,.82); }
 <tr class="row" data-g="black" data-photo="ral-9005-chernyy-muar"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный муар</button></th><td class="cd">RAL 9005</td><td class="fn">Муар</td></tr>
 <tr class="row" data-g="black" data-photo="ral-9005-chernyy-muar-melkaya-shagren"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный муар, мелкая шагрень</button></th><td class="cd">RAL 9005</td><td class="fn">Муар</td></tr>
 <tr class="grp" data-g="gray"><th colspan="4" scope="colgroup">Серые, графит и металлики<span>15</span></th></tr>
-<tr class="row" data-g="gray" data-photo="ral-411"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик глянец Tiger</button></th><td class="cd">RAL 411</td><td class="fn">Металлик, глянец</td></tr>
-<tr class="row" data-g="gray" data-photo="ral-411 Hsinda"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик глянец Hsinda</button></th><td class="cd">RAL 411</td><td class="fn">Металлик, глянец</td></tr>
 <tr class="row" data-g="gray" data-photo="ral-7016"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик</button></th><td class="cd">RAL 7016</td><td class="fn">Металлик</td></tr>
 <tr class="row" data-g="gray" data-photo="ral-9006"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик глянец</button></th><td class="cd">RAL 9006</td><td class="fn">Металлик, глянец</td></tr>
 <tr class="row" data-g="gray" data-photo="ral-9007"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмный алюминий</button></th><td class="cd">RAL 9007</td><td class="fn">Металлик</td></tr>
@@ -191,8 +189,7 @@ dialog#viewer::backdrop { background:rgba(18,24,28,.82); }
 <tr class="row" data-g="gold" data-photo="zoloto-perlamutr"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Золото перламутр</button></th><td class="cd"></td><td class="fn">Перламутр, мат</td></tr>
 <tr class="row" data-g="gold" data-photo="mednoe-zoloto"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Медное золото</button></th><td class="cd"></td><td class="fn"></td></tr>
 <tr class="row" data-g="gold" data-photo="1771"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Бронза</button></th><td class="cd">1771</td><td class="fn"></td></tr>
-<tr class="row" data-g="gold" data-photo="n514"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмная бронза</button></th><td class="cd">N514</td><td class="fn">Глянец</td></tr>
-<tr class="row" data-g="gold" data-photo="n514 mate"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмная бронза</button></th><td class="cd">N514</td><td class="fn">Мат</td></tr>
+<tr class="row" data-g="gold" data-photo="n514"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмная бронза</button></th><td class="cd">N514</td><td class="fn"></td></tr>
 <tr class="row" data-g="gold" data-photo="bong-002"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Светлая бронза</button></th><td class="cd">BONG 002</td><td class="fn"></td></tr>
 <tr class="row" data-g="gold" data-photo="bong-014"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрная медь</button></th><td class="cd">BONG 014</td><td class="fn"></td></tr>
 <tr class="row" data-g="gold" data-photo="bong-001"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Хром</button></th><td class="cd">BONG-001</td><td class="fn"></td></tr>
