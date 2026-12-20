@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Каталог цветов порошковой покраски</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<!--
+  ФОТО: загрузите файл в папку photos с именем из строки data-photo
+  (например, photos/ral-1018.jpg). Страница найдёт его сама.
+  Полный список имён лежит в photos/filenames.txt.
+-->
+<style>
+:root {
+  --paper:#F1F2F0; --card:#FFFFFF; --ink:#1E2328; --steel:#66717A; --line:#D9DDDF;
+  --accent:#0E5A66; --accent-soft:#DDEBEE; --slot:#E6E9EA; --slot-line:#A9B2B8;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Manrope","Segoe UI",Arial,sans-serif; font-size:16px; line-height:1.5;
+}
+body.lock { overflow:hidden; }
+.wrap { max-width:960px; margin:0 auto; padding:56px 20px 72px; }
+h1 {
+  font-family:"Unbounded","Manrope",Arial,sans-serif; font-weight:600;
+  font-size:clamp(28px,5vw,46px); line-height:1.12; letter-spacing:-0.02em; margin:0 0 16px; max-width:16ch;
+}
+.lead { margin:0 0 36px; max-width:58ch; color:var(--steel); font-size:17px; }
+.tools { display:flex; flex-wrap:wrap; gap:10px 8px; align-items:center; margin-bottom:22px; }
+.chip {
+  font:600 14px/1 "Manrope",Arial,sans-serif; padding:10px 14px; border-radius:999px;
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
+}
+.chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.chip:focus-visible, .search:focus-visible, .open:focus-visible, .v-btn:focus-visible, .v-close:focus-visible {
+  outline:3px solid var(--accent); outline-offset:2px;
+}
+.search {
+  flex:1 1 220px; min-width:200px; font:400 15px/1 "Manrope",Arial,sans-serif;
+  padding:11px 14px; border:1.5px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink);
+}
+.tbl-wrap { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+table { width:100%; border-collapse:collapse; }
+thead th {
+  text-align:left; font-weight:600; font-size:14px; color:var(--steel);
+  padding:14px 16px; border-bottom:1px solid var(--line); background:#FAFBFA;
+}
+.grp th {
+  text-align:left; font-family:"Unbounded","Manrope",Arial,sans-serif; font-weight:500; font-size:18px;
+  letter-spacing:-0.01em; padding:28px 16px 12px; border-bottom:2px solid var(--ink); background:var(--card);
+}
+.grp th span {
+  margin-left:10px; font:600 14px/1 "Manrope",Arial,sans-serif; color:var(--accent);
+  background:var(--accent-soft); padding:4px 9px; border-radius:999px; vertical-align:middle;
+}
+.row { cursor:pointer; }
+.row td, .row th { padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:middle; text-align:left; }
+.row:hover { background:#F4F8F8; }
+.phc { width:144px; }
+.ph {
+  width:112px; height:84px; border-radius:8px; border:1.5px dashed var(--slot-line); background:var(--slot);
+  display:flex; align-items:center; justify-content:center; overflow:hidden; color:var(--steel);
+  font-size:13px; font-weight:600;
+}
+.ph:empty::before { content:"Фото"; }
+.ph:not(:empty) { border-style:solid; border-color:var(--line); }
+.ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.nm { font-weight:700; font-size:17px; }
+.open {
+  font:inherit; color:inherit; background:none; border:0; padding:0; margin:0;
+  text-align:left; cursor:pointer;
+}
+.row:hover .open { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+.cd { font-weight:600; color:var(--accent); white-space:nowrap; }
+.fn { color:var(--steel); }
+.empty { display:none; padding:36px 16px; text-align:center; color:var(--steel); }
+.note { margin:22px 0 0; font-size:14px; color:var(--steel); max-width:62ch; }
+[hidden] { display:none !important; }
+
+/* окно просмотра */
+dialog#viewer { border:0; padding:0; background:transparent; max-width:none; max-height:none; color:var(--ink); }
+dialog#viewer::backdrop { background:rgba(18,24,28,.82); }
+.v-box {
+  position:relative; width:min(920px,94vw); background:var(--card); border-radius:14px; overflow:hidden;
+}
+.v-stage {
+  background:var(--slot); height:min(64vh,580px); display:flex; align-items:center; justify-content:center;
+}
+.v-stage img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+.v-none {
+  border:1.5px dashed var(--slot-line); border-radius:10px; padding:28px 36px; color:var(--steel);
+  font-weight:600; text-align:center;
+}
+.v-info { padding:20px 24px 8px; }
+.v-info h2 {
+  margin:0 0 6px; font-family:"Unbounded","Manrope",Arial,sans-serif; font-weight:500;
+  font-size:clamp(20px,3.4vw,28px); line-height:1.2; letter-spacing:-0.01em;
+}
+.v-meta { margin:0; color:var(--steel); }
+.v-meta b { color:var(--accent); font-weight:700; }
+.v-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px 22px; }
+.v-btn {
+  font:600 14px/1 "Manrope",Arial,sans-serif; padding:11px 16px; border-radius:10px;
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
+}
+.v-btn:hover { border-color:var(--accent); color:var(--accent); }
+.v-count { color:var(--steel); font-size:14px; }
+.v-close {
+  position:absolute; top:10px; right:10px; width:40px; height:40px; border-radius:50%; border:0;
+  background:rgba(255,255,255,.92); color:var(--ink); font-size:26px; line-height:1; cursor:pointer;
+}
+
+@media (max-width:640px) {
+  .wrap { padding:36px 14px 56px; }
+  thead { display:none; }
+  .row { display:grid; grid-template-columns:104px 1fr; column-gap:14px; padding:12px 14px; border-bottom:1px solid var(--line); }
+  .row td, .row th { display:block; padding:0; border:0; }
+  .phc { grid-row:1 / span 3; width:auto; }
+  .ph { width:104px; height:78px; }
+  .nm { align-self:end; font-size:16px; }
+  .cd, .fn { align-self:start; font-size:14px; }
+  .cd:empty, .fn:empty { display:none; }
+  .grp th { display:block; padding:24px 14px 10px; }
+  .v-stage { height:52vh; }
+  .v-info { padding:16px 18px 6px; }
+  .v-nav { padding:14px 18px 18px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Каталог цветов порошковой покраски</h1>
+  <p class="lead">Название, код и покрытие каждого цвета. Нажмите на цвет, чтобы рассмотреть его ближе. Оттенок на экране может отличаться от реального, поэтому перед заказом сверьтесь с образцом.</p>
+
+  <div class="tools">
+    <button class="chip" data-f="all" aria-pressed="true">Все цвета</button><button class="chip" data-f="ral" aria-pressed="false">RAL</button><button class="chip" data-f="black" aria-pressed="false">Чёрные</button><button class="chip" data-f="gray" aria-pressed="false">Серые и металлики</button><button class="chip" data-f="gold" aria-pressed="false">Золото и хром</button><button class="chip" data-f="mg" aria-pressed="false">Цветные MG</button>
+    <input class="search" type="search" placeholder="Найти цвет или код" aria-label="Поиск по цвету или коду">
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th scope="col">Фото</th><th scope="col">Цвет</th><th scope="col">Код</th><th scope="col">Покрытие</th></tr></thead>
+      <tbody>
+<tr class="grp" data-g="ral"><th colspan="4" scope="colgroup">Цвета RAL<span>12</span></th></tr>
+<tr class="row" data-g="ral" data-photo="ral-1018"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Жёлтый</button></th><td class="cd">RAL 1018</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-1026"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Жёлтый</button></th><td class="cd">RAL 1026</td><td class="fn">Глянец</td></tr>
+<tr class="row" data-g="ral" data-photo="ral-2004"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Оранжевый</button></th><td class="cd">RAL 2004</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-2009"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Оранжевый KTM</button></th><td class="cd">RAL 2009</td><td class="fn">Мат</td></tr>
+<tr class="row" data-g="ral" data-photo="ral-3020"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Красный</button></th><td class="cd">RAL 3020</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-4008"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Фиолетовый</button></th><td class="cd">RAL 4008</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-5003"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Синий</button></th><td class="cd">RAL 5003</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-6001"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Зелёный</button></th><td class="cd">RAL 6001</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-6005"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Зелёный мох</button></th><td class="cd">RAL 6005</td><td class="fn"></td></tr>
+<tr class="row" data-g="ral" data-photo="ral-6027"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тиффани</button></th><td class="cd">RAL 6027</td><td class="fn">Глянец</td></tr>
+<tr class="row" data-g="ral" data-photo="ral-7024"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Серый матовый</button></th><td class="cd">RAL 7024</td><td class="fn">Мат</td></tr>
+<tr class="row" data-g="ral" data-photo="ral-9016"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Белый</button></th><td class="cd">RAL 9016</td><td class="fn"></td></tr>
+<tr class="grp" data-g="black"><th colspan="4" scope="colgroup">Чёрные<span>6</span></th></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-glyanec"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный глянец</button></th><td class="cd">RAL 9005</td><td class="fn">Глянец</td></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-super-glyanec"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный Super глянец</button></th><td class="cd">RAL 9005</td><td class="fn">Глянец</td></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-super-mat"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный супер-мат</button></th><td class="cd">RAL 9005</td><td class="fn">Суперматовый</td></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-matovyy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный матовый</button></th><td class="cd">RAL 9005</td><td class="fn">Мат</td></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-muar"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный муар</button></th><td class="cd">RAL 9005</td><td class="fn">Муар</td></tr>
+<tr class="row" data-g="black" data-photo="ral-9005-chernyy-muar-melkaya-shagren"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрный муар, мелкая шагрень</button></th><td class="cd">RAL 9005</td><td class="fn">Муар</td></tr>
+<tr class="grp" data-g="gray"><th colspan="4" scope="colgroup">Серые, графит и металлики<span>15</span></th></tr>
+<tr class="row" data-g="gray" data-photo="ral-7016"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик</button></th><td class="cd">RAL 7016</td><td class="fn">Металлик</td></tr>
+<tr class="row" data-g="gray" data-photo="ral-9006"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик глянец</button></th><td class="cd">RAL 9006</td><td class="fn">Металлик, глянец</td></tr>
+<tr class="row" data-g="gray" data-photo="ral-9007"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмный алюминий</button></th><td class="cd">RAL 9007</td><td class="fn">Металлик</td></tr>
+<tr class="row" data-g="gray" data-photo="n515"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмно-серый металл</button></th><td class="cd">N515</td><td class="fn">Металлик</td></tr>
+<tr class="row" data-g="gray" data-photo="metallik-temno-siniy-s-zolotymi-blestkami"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик тёмно-синий с золотыми блёстками</button></th><td class="cd"></td><td class="fn">Металлик, блёстки</td></tr>
+<tr class="row" data-g="gray" data-photo="met-g0986-d-86"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик</button></th><td class="cd">MET G0986 / D-86</td><td class="fn">Металлик</td></tr>
+<tr class="row" data-g="gray" data-photo="serebro-silver-shine"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Серебро Silver Shine</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="pm0081"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Серебро без блёстки</button></th><td class="cd">PM0081</td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="bezhevoe-serebro"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Бежевое серебро</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="gf48"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Светлый графит</button></th><td class="cd">GF48</td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="363"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Графит</button></th><td class="cd">363</td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="n547"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Графит</button></th><td class="cd">N547</td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="grafit-porsche"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Графит Porsche</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="grafit-lexus"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Графит Lexus</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gray" data-photo="metallik-fioletovyy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Металлик фиолетовый</button></th><td class="cd"></td><td class="fn">Металлик</td></tr>
+<tr class="grp" data-g="gold"><th colspan="4" scope="colgroup">Золото, бронза и хром<span>12</span></th></tr>
+<tr class="row" data-g="gold" data-photo="ppg-1480"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Золото мат</button></th><td class="cd">PPG 1480</td><td class="fn">Мат</td></tr>
+<tr class="row" data-g="gold" data-photo="pg-1746"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Золото</button></th><td class="cd">PG 1746</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="zoloto-bondirovannoe"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Золото бондированное</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="zoloto-perlamutr"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Золото перламутр</button></th><td class="cd"></td><td class="fn">Перламутр, мат</td></tr>
+<tr class="row" data-g="gold" data-photo="mednoe-zoloto"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Медное золото</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="1771"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Бронза</button></th><td class="cd">1771</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="n514"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Тёмная бронза</button></th><td class="cd">N514</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="bong-002"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Светлая бронза</button></th><td class="cd">BONG 002</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="bong-014"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Чёрная медь</button></th><td class="cd">BONG 014</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="bong-001"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Хром</button></th><td class="cd">BONG-001</td><td class="fn"></td></tr>
+<tr class="row" data-g="gold" data-photo="hrom-zerkalnyy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Хром зеркальный</button></th><td class="cd"></td><td class="fn">Зеркальный</td></tr>
+<tr class="row" data-g="gold" data-photo="bong-100"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">Алюмохром</button></th><td class="cd">BONG 100</td><td class="fn"></td></tr>
+<tr class="grp" data-g="mg"><th colspan="4" scope="colgroup">Цветные MG<span>6</span></th></tr>
+<tr class="row" data-g="mg" data-photo="mg-fuksiya"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG фуксия</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="mg" data-photo="mg-krasnyy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG красный</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="mg" data-photo="mg-siniy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG синий</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="mg" data-photo="mg-nezhnyy-laym"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG нежный лайм</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="mg" data-photo="mg-zelenoe-yabloko"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG зелёное яблоко</button></th><td class="cd"></td><td class="fn"></td></tr>
+<tr class="row" data-g="mg" data-photo="mg-biryuzovyy"><td class="phc"><div class="ph"></div></td><th scope="row" class="nm"><button type="button" class="open">MG бирюзовый</button></th><td class="cd"></td><td class="fn"></td></tr>
+      </tbody>
+    </table>
+    <p class="empty" id="empty">Ничего не найдено. Попробуйте другое название или код.</p>
+  </div>
+  <p class="note">Всего цветов в каталоге: 51.</p>
+</main>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-box">
+    <button type="button" class="v-close" id="v-close" aria-label="Закрыть">×</button>
+    <div class="v-stage">
+      <img id="v-img" alt="" hidden>
+      <div class="v-none" id="v-none">Фото пока нет</div>
+    </div>
+    <div class="v-info">
+      <h2 id="v-title"></h2>
+      <p class="v-meta" id="v-meta"></p>
+    </div>
+    <div class="v-nav">
+      <button type="button" class="v-btn" id="v-prev">Предыдущий</button>
+      <span class="v-count" id="v-count"></span>
+      <button type="button" class="v-btn" id="v-next">Следующий</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var EXT = ['jpg', 'webp', 'png'];
+  var chips = document.querySelectorAll('.chip');
+  var allRows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var items = allRows.filter(function (r) { return r.classList.contains('row'); });
+  var search = document.querySelector('.search');
+  var empty = document.getElementById('empty');
+  var group = 'all';
+
+  /* --- поиск фото по имени файла --- */
+  function findPhoto(row) {
+    if (row._p !== undefined) return row._p;
+    var slug = row.getAttribute('data-photo');
+    row._p = new Promise(function (resolve) {
+      var i = 0;
+      (function next() {
+        if (i >= EXT.length) { resolve(null); return; }
+        var url = 'photos/' + slug + '.' + EXT[i++];
+        var im = new Image();
+        im.onload = function () { resolve(url); };
+        im.onerror = next;
+        im.src = url;
+      })();
+    });
+    return row._p;
+  }
+  function showThumb(row) {
+    findPhoto(row).then(function (url) {
+      var ph = row.querySelector('.ph');
+      if (url && !ph.firstChild) {
+        var im = document.createElement('img');
+        im.src = url; im.alt = row.querySelector('.open').textContent; im.loading = 'lazy';
+        ph.appendChild(im);
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { showThumb(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '300px' });
+    items.forEach(function (r) { io.observe(r); });
+  } else { items.forEach(showThumb); }
+
+  /* --- фильтр и поиск --- */
+  function apply() {
+    var q = search.value.trim().toLowerCase();
+    var visible = {}, any = false;
+    items.forEach(function (r) {
+      var ok = (group === 'all' || r.dataset.g === group) &&
+               (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      r.hidden = !ok;
+      if (ok) { visible[r.dataset.g] = true; any = true; }
+    });
+    allRows.forEach(function (r) {
+      if (r.classList.contains('grp')) r.hidden = !visible[r.dataset.g];
+    });
+    empty.style.display = any ? 'none' : 'block';
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      group = c.dataset.f;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  search.addEventListener('input', apply);
+
+  /* --- окно просмотра --- */
+  var dlg = document.getElementById('viewer');
+  var vImg = document.getElementById('v-img');
+  var vNone = document.getElementById('v-none');
+  var vTitle = document.getElementById('v-title');
+  var vMeta = document.getElementById('v-meta');
+  var vCount = document.getElementById('v-count');
+  var cur = null;
+
+  function visibleItems() { return items.filter(function (r) { return !r.hidden; }); }
+  function show(row) {
+    cur = row;
+    var name = row.querySelector('.open').textContent;
+    var code = row.querySelector('.cd').textContent;
+    var fin = row.querySelector('.fn').textContent;
+    vTitle.textContent = name;
+    vMeta.innerHTML = '';
+    if (code) { var b = document.createElement('b'); b.textContent = code; vMeta.appendChild(b); }
+    if (code && fin) vMeta.appendChild(document.createTextNode('  ·  '));
+    if (fin) vMeta.appendChild(document.createTextNode(fin));
+    var list = visibleItems();
+    vCount.textContent = (list.indexOf(row) + 1) + ' из ' + list.length;
+    vImg.hidden = true; vNone.hidden = false; vNone.textContent = 'Загружаем фото…';
+    findPhoto(row).then(function (url) {
+      if (cur !== row) return;
+      if (url) { vImg.src = url; vImg.alt = name; vImg.hidden = false; vNone.hidden = true; }
+      else { vNone.textContent = 'Фото пока нет'; }
+    });
+  }
+  function open(row) {
+    show(row);
+    if (!dlg.open) { dlg.showModal(); document.body.classList.add('lock'); }
+  }
+  function step(d) {
+    var list = visibleItems();
+    if (!list.length) return;
+    var i = (list.indexOf(cur) + d + list.length) % list.length;
+    show(list[i]);
+  }
+  document.querySelector('tbody').addEventListener('click', function (ev) {
+    var row = ev.target.closest('tr.row');
+    if (row) open(row);
+  });
+  document.getElementById('v-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('v-next').addEventListener('click', function () { step(1); });
+  document.getElementById('v-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { document.body.classList.remove('lock'); });
+  dlg.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
+  });
+})();
+</script>
+</body>
+</html>

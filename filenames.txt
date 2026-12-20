@@ -1,0 +1,63 @@
+Имена файлов с фото. Кладите фото в папку photos, название должно совпадать точно.
+Подходят форматы jpg, webp, png (лучше jpg, до 300 КБ, ширина около 1600 px).
+
+Цвета RAL
+ral-1018.jpg  —  Жёлтый, RAL 1018
+ral-1026.jpg  —  Жёлтый, RAL 1026 (Глянец)
+ral-2004.jpg  —  Оранжевый, RAL 2004
+ral-2009.jpg  —  Оранжевый KTM, RAL 2009 (Мат)
+ral-3020.jpg  —  Красный, RAL 3020
+ral-4008.jpg  —  Фиолетовый, RAL 4008
+ral-5003.jpg  —  Синий, RAL 5003
+ral-6001.jpg  —  Зелёный, RAL 6001
+ral-6005.jpg  —  Зелёный мох, RAL 6005
+ral-6027.jpg  —  Тиффани, RAL 6027 (Глянец)
+ral-7024.jpg  —  Серый матовый, RAL 7024 (Мат)
+ral-9016.jpg  —  Белый, RAL 9016
+
+Чёрные
+ral-9005-chernyy-glyanec.jpg  —  Чёрный глянец, RAL 9005 (Глянец)
+ral-9005-chernyy-super-glyanec.jpg  —  Чёрный Super глянец, RAL 9005 (Глянец)
+ral-9005-chernyy-super-mat.jpg  —  Чёрный супер-мат, RAL 9005 (Суперматовый)
+ral-9005-chernyy-matovyy.jpg  —  Чёрный матовый, RAL 9005 (Мат)
+ral-9005-chernyy-muar.jpg  —  Чёрный муар, RAL 9005 (Муар)
+ral-9005-chernyy-muar-melkaya-shagren.jpg  —  Чёрный муар, мелкая шагрень, RAL 9005 (Муар)
+
+Серые, графит и металлики
+ral-7016.jpg  —  Металлик, RAL 7016 (Металлик)
+ral-9006.jpg  —  Металлик глянец, RAL 9006 (Металлик, глянец)
+ral-9007.jpg  —  Тёмный алюминий, RAL 9007 (Металлик)
+n515.jpg  —  Тёмно-серый металл, N515 (Металлик)
+metallik-temno-siniy-s-zolotymi-blestkami.jpg  —  Металлик тёмно-синий с золотыми блёстками (Металлик, блёстки)
+met-g0986-d-86.jpg  —  Металлик, MET G0986 / D-86 (Металлик)
+serebro-silver-shine.jpg  —  Серебро Silver Shine
+pm0081.jpg  —  Серебро без блёстки, PM0081
+bezhevoe-serebro.jpg  —  Бежевое серебро
+gf48.jpg  —  Светлый графит, GF48
+363.jpg  —  Графит, 363
+n547.jpg  —  Графит, N547
+grafit-porsche.jpg  —  Графит Porsche
+grafit-lexus.jpg  —  Графит Lexus
+metallik-fioletovyy.jpg  —  Металлик фиолетовый (Металлик)
+
+Золото, бронза и хром
+ppg-1480.jpg  —  Золото мат, PPG 1480 (Мат)
+pg-1746.jpg  —  Золото, PG 1746
+zoloto-bondirovannoe.jpg  —  Золото бондированное
+zoloto-perlamutr.jpg  —  Золото перламутр (Перламутр, мат)
+mednoe-zoloto.jpg  —  Медное золото
+1771.jpg  —  Бронза, 1771
+n514.jpg  —  Тёмная бронза, N514
+bong-002.jpg  —  Светлая бронза, BONG 002
+bong-014.jpg  —  Чёрная медь, BONG 014
+bong-001.jpg  —  Хром, BONG-001
+hrom-zerkalnyy.jpg  —  Хром зеркальный (Зеркальный)
+bong-100.jpg  —  Алюмохром, BONG 100
+
+Цветные MG
+mg-fuksiya.jpg  —  MG фуксия
+mg-krasnyy.jpg  —  MG красный
+mg-siniy.jpg  —  MG синий
+mg-nezhnyy-laym.jpg  —  MG нежный лайм
+mg-zelenoe-yabloko.jpg  —  MG зелёное яблоко
+mg-biryuzovyy.jpg  —  MG бирюзовый
